@@ -4,7 +4,11 @@ import jwt from "jsonwebtoken";
 const authFoodPartnerMiddleware = async (req, res, next) => {
   // taking the token from cookies then verified that token
 
-  const token = req.cookies.token;
+  const token =
+    req.cookies?.token ||
+    req.header("Authorization")?.replace("Bearer ", "");
+
+  // const token = req.cookies.token;
 
   if (!token) {
     return res.status(401).json({
@@ -14,15 +18,15 @@ const authFoodPartnerMiddleware = async (req, res, next) => {
 
   try {
     const decodedToken = jwt.verify(token, process.env.JWT_SCRETE);
-    console.log(`Decoded Token : ${decodedToken}`);
+    // console.log(`Decoded Token : ${decodedToken}`);
 
-    const foodPartner = await FoodPartner.findOne(decodedToken._id);
+    const foodPartner = await FoodPartner.findById(decodedToken._id);
 
     req.foodPartner = foodPartner;
     next();
   } catch (error) {
     return res.status(401).json({
-      message: "Invalid Token",
+      message: "Invalid Token!.....",
     });
   }
 };
