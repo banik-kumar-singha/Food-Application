@@ -12,8 +12,8 @@ router.post("/user/login", authController.userLogin);
 router.get("/user/logout", authController.userLogOut);
 
 // Food Partner's APIs
-router.post("/foodpartner/register",authController.foodPartnerRegister)
-router.post("/foodpartner/login",authController.foodPartnerLogin)
-router.get("/foodpartner/logout",authController.foodPartnerLogOut)
+router.post("/foodpartner/register", authController.foodPartnerRegister);
+router.post("/foodpartner/login", authController.foodPartnerLogin);
+router.get("/foodpartner/logout", authController.foodPartnerLogOut);
 
 export { router };
