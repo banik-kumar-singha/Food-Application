@@ -49,4 +49,12 @@ const createFood = async (req, res) => {
   //   res.send("food item created");
 };
 
-export { createFood };
+const getFoodItems = async (req,res)=>{
+  const foodItems = await Food.find()
+  res.status(201).json({
+    message:"Food items fetched successfully",
+    foodItems
+  })
+}
+
+export { createFood,getFoodItems };
